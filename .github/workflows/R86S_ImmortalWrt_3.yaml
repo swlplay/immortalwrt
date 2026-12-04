@@ -151,8 +151,8 @@ jobs:
           cp -r ${{ github.workspace }}/submodule/swlplay/R86S/etc/uci-defaults/99-add-ports-iptv_route-rclone ${{ github.workspace }}/files/etc/uci-defaults/
           chmod 0755 ${{ github.workspace }}/files/etc/uci-defaults/99-add-ports-iptv_route-rclone
           rm -rf ${{ github.workspace }}/package/feeds/swlplay
-          ls -la ${{ github.workspace }}/package/feeds/luci-app-dockerman || true
           ls -la ${{ github.workspace }}/package/feeds/luci/ || true
+          ls -la ${{ github.workspace }}/package/feeds/luci/luci-app-dockerman || true
           ls -la ${{ github.workspace }}/files/etc/uci-defaults/ || true
 
       - name: .config文件配置
