@@ -169,6 +169,15 @@ jobs:
           make defconfig
           ls -la || true
 
+      - name: 加入VPN
+        uses: tailscale/github-action@v4
+        with:
+          oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
+          oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
+          tags: tag:ci
+          ping: r86s 
+          # ping: r86s确保网络真正打通后再执行后续步骤,r86s 是在 Tailscale 里看到的机器名(MagicDNS)
+
       - name: 预下载源代码
         # working-directory: source
         run: |
@@ -308,3 +317,19 @@ jobs:
           overwrite_files: true   # 如果有同名文件则覆盖
           files: |
             bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*squashfs-combined-efi.img.gz
+
+      - name: 修改固件文件名
+        run: |
+          mkdir -p staging/R86S
+          cp bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/immortalwrt-x86-64-generic-squashfs-combined-efi.img.gz staging/R86S/R86S.img.gz
+ 
+      - name: 传输R86S固件到服务端
+        uses: appleboy/scp-action@v1
+        with:
+          host: ${{ secrets.R86S_TAILSCALE }}
+          username: ${{ secrets.R86S_USER }}
+          key: ${{ secrets.SSH_R86S_KEY }}
+          source: "staging/"
+          target: "/tmp/"
+          strip_components: 1
+          overwrite: true
