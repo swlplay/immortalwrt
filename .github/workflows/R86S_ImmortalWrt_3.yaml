@@ -175,7 +175,7 @@ jobs:
           oauth-client-id: ${{ secrets.TS_OAUTH_CLIENT_ID }}
           oauth-secret: ${{ secrets.TS_OAUTH_SECRET }}
           tags: tag:ci
-          ping: r86s 
+          ping: ${{ secrets.R86S_TAILSCALE }} 
           # ping: r86s确保网络真正打通后再执行后续步骤,r86s 是在 Tailscale 里看到的机器名(MagicDNS)
 
       - name: 预下载源代码
