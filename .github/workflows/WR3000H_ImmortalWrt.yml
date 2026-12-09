@@ -269,3 +269,4 @@ jobs:
         files: |
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*kernel.bin
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*sysupgrade.bin
+          bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/sha256sums

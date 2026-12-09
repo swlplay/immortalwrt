@@ -271,3 +271,4 @@ jobs:
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*kernel1.bin
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*rootfs0.bin
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*sysupgrade.bin
+          bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/sha256sums

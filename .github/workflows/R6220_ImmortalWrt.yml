@@ -272,3 +272,4 @@ jobs:
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*squashfs-kernel.bin
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*squashfs-rootfs.bin
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*squashfs-sysupgrade.bin
+          bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/sha256sums
