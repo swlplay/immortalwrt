@@ -284,3 +284,4 @@ jobs:
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*preloader.bin
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*sysupgrade.itb
           bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/*.manifest
+          bin/targets/${{ env.CI_TARGET }}/${{ env.CI_SUBTARGET }}/sha256sums
