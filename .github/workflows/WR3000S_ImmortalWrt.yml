@@ -121,6 +121,11 @@ jobs:
         rm -rf ${{ github.workspace }}/package/feeds/swlplay
         ls -la ${{ github.workspace }}/package/feeds/ || true
 
+        mkdir -p ${{ github.workspace }}/files
+        cp -rp ${{ github.workspace }}/submodule/swlplay/WR3000S/. ${{ github.workspace }}/files
+        chmod 0755 ${{ github.workspace }}/files/etc/uci-defaults/99-WR3000S
+        chmod 0755 ${{ github.workspace }}/files/root/wr3000s.sh
+
         # 创建util-linux补丁
         # bash ${{ github.workspace }}/swlplay/create-util-linux-patch.sh
         # ls -la ${{ github.workspace }}/swlplay/
