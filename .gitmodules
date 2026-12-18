@@ -13,6 +13,11 @@
 	url = git@github.com:swlplay/luci-app-advancedplus.git
 	branch = packages
 	fetch = +refs/heads/packages:refs/remotes/origin/packages
+[submodule "submodule/luci-app-dockerman"]
+	path = submodule/luci-app-dockerman
+	url = git@github.com:swlplay/luci-app-dockerman.git
+	branch = packages
+	fetch = +refs/heads/packages:refs/remotes/origin/packages
 [submodule "submodule/luci-app-tcpdump"]
 	path = submodule/luci-app-tcpdump
 	url = git@github.com:swlplay/luci-app-tcpdump.git
